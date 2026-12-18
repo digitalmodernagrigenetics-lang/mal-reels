@@ -148,7 +148,7 @@ def intro(it, outp, wav):
     sfx_wav(wav, dur, [0.0, 0.35, 0.75, 1.15]); encode_frames(g, int(dur * FPS), wav, outp)
 
 def outro(it, outp, wav):
-    dur = 4.0; fr = first_frame(it); bg = Image.fromarray(cover_bg(fr, dark=0.5)).convert('RGBA')
+    dur = 3.0; fr = first_frame(it); bg = Image.fromarray(cover_bg(fr, dark=0.5)).convert('RGBA')
     lp = logo_pill(300, 900)
     tl = text('Finest Products, Finest Agriculture', 50, (255, 255, 255), 3, (0, 60, 0), p=POP)
     chips = [box(p, 60, (20, 20, 20), YEL + (255,), r=22) for p in it['products']]
@@ -210,7 +210,7 @@ def caption(it):
             f"Modern Agrigenetics Ltd., Indore (M.P.)\n\n"
             f"#ModernAgrigenetics #KisanKiZubani #FarmerTestimonial #KisanBhai #Kheti #FarmingIndia #AgricultureIndia {tags}").strip()
 
-if __name__ == '__main__':
+def classic_main():
     day = int(sys.argv[1]); q = json.load(open(os.path.join(ROOT, 'queue.json')))
     it = next(x for x in q if x['day'] == day)
     wd = os.path.join(ROOT, 'out', f'work{day:02d}'); os.makedirs(wd, exist_ok=True)
@@ -224,3 +224,107 @@ if __name__ == '__main__':
     os.replace(tmp, final)
     open(os.path.join(ROOT, 'out', f'day{day:02d}_caption.txt'), 'w').write(caption(it))
     print('done', final)
+
+
+# ================= REEL CUT MODE (short, full-screen, only the main part) =================
+# cuts.json: {"<day>": {"segments": [[start, end], ...], "subs": [[t0, t1, "text"], ...]}}  (subs in OUTPUT time)
+def wrap_lines(txt, f, maxw):
+    words, lines, cur = txt.split(), [], ''
+    for w_ in words:
+        t = (cur + ' ' + w_).strip()
+        if f.getlength(t) <= maxw or not cur: cur = t
+        else: lines.append(cur); cur = w_
+    if cur: lines.append(cur)
+    return lines
+
+_sub_cache = {}
+def sub_img(txt):
+    if txt in _sub_cache: return _sub_cache[txt]
+    f = font(62); lines = wrap_lines(txt, f, 940)
+    ims = [text(l, 62, (255, 255, 255), 6, (0, 0, 0), shadow=False) for l in lines]
+    h = sum(i.height - 18 for i in ims) + 30; w = max(i.width for i in ims) + 40
+    c = Image.new('RGBA', (w, h), (0, 0, 0, 0)); y = 15
+    for i in ims: c.alpha_composite(i, ((w - i.width) // 2, y)); y += i.height - 18
+    _sub_cache[txt] = c; return c
+
+def reel_cut(day):
+    q = json.load(open(os.path.join(ROOT, 'queue.json'))); it = next(x for x in q if x['day'] == day)
+    cut = json.load(open(os.path.join(ROOT, 'cuts.json')))[str(day)]
+    segs, subs = cut['segments'], cut.get('subs', [])
+    src = os.path.join(ROOT, it['file']); wd = os.path.join(ROOT, 'out', f'work{day:02d}'); os.makedirs(wd, exist_ok=True)
+    # 1) cut audio
+    fa = ''.join(f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={e - s - 0.06:.3f}:d=0.06[a{i}];" for i, (s, e) in enumerate(segs))
+    fa += ''.join(f'[a{i}]' for i in range(len(segs))) + f'concat=n={len(segs)}:v=0:a=1,aresample=44100,aformat=channel_layouts=stereo,dynaudnorm=f=150:g=15,volume=1.2[a]'
+    wav = os.path.join(wd, 'cut.wav')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-filter_complex', fa, '-map', '[a]', wav], check=True)
+    total = sum(e - s for s, e in segs)
+    # 2) frames
+    cap = cv2.VideoCapture(src); sfps = cap.get(cv2.CAP_PROP_FPS) or 30
+    tl = []  # output time -> source time
+    acc = 0
+    for s, e in segs: tl.append((acc, acc + e - s, s)); acc += e - s
+    def src_t(t):
+        for a0, a1, s in tl:
+            if t < a1: return s + (t - a0)
+        return tl[-1][2] + (t - tl[-1][0])
+    lg = logo_pill(110)
+    nm = box(it['farmer'] + (f' • {it["state"]}' if it['state'] and it['state'] not in it['farmer'] else ''), 52, (255, 255, 255), GREEN + (240,), outline=YEL + (255,), r=24)
+    chips = [box(p, 42, (20, 20, 20), YEL + (255,), padx=24, pady=8, r=16) for p in it['products']]
+    hk = text(it['hook'], 88 if len(it['hook']) < 20 else 76, YEL, 7, (0, 60, 0))
+    tag = box('असली किसान • असली नतीजे', 54, (255, 255, 255), RED + (245,), outline=YEL + (255,))
+    grad = np.zeros((H, W, 4), np.uint8); yy = np.arange(H)[:, None]
+    grad[..., 3] = (np.clip((yy - 1250) / 670, 0, 1) * 200 + np.clip((300 - yy) / 300, 0, 1) * 150).astype(np.uint8).repeat(W, 1)
+    GRAD = Image.fromarray(grad, 'RGBA')
+    state = {'pos': -1, 'frame': None}
+    def get_frame(st):
+        fi = int(round(st * sfps))
+        if fi != state['pos'] + 1 or state['frame'] is None:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, fi)
+        if fi != state['pos']:
+            ok, f = cap.read()
+            if ok: state['frame'] = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)
+            state['pos'] = fi
+        return state['frame']
+    def g(t):
+        f = get_frame(src_t(t)); h, w = f.shape[:2]
+        if w / h > 0.7:  # landscape/square source: blurred fill + fit width
+            bg = cover_bg(f, dark=0.35); s = W / w; fg = cv2.resize(f, (W, int(h * s)))
+            y0 = (H - fg.shape[0]) // 2 - 60; bg[y0:y0 + fg.shape[0]] = fg; c = Image.fromarray(bg).convert('RGBA')
+        else:  # portrait: full-screen cover crop with slow push-in
+            z = 1.0 + 0.04 * (t / max(total, 1)); s = max(W / w, H / h) * z
+            fr = cv2.resize(f, (int(w * s) + 1, int(h * s) + 1), interpolation=cv2.INTER_LINEAR)
+            y0 = (fr.shape[0] - H) // 2; x0 = (fr.shape[1] - W) // 2
+            c = Image.fromarray(fr[y0:y0 + H, x0:x0 + W]).convert('RGBA')
+        c.alpha_composite(GRAD)
+        paste(c, lg, 30 + lg.width / 2, 40 + lg.height / 2)
+        # hook in first 3 s
+        if t < 3.2:
+            a = 1 - clamp((t - 2.8) / 0.4)
+            slam(c, tag, W / 2, 420, 0.0, t, rot=-2); slam(c, hk, W / 2, 570, 0.3, t, big=2.6)
+        # name + products (after hook)
+        k = ease_out((t - 0.6) / 0.4)
+        paste(c, nm, W / 2, 1660 + (1 - k) * 80, 1, k)
+        if chips:
+            x = W / 2 - (sum(ch.width for ch in chips) + 14 * (len(chips) - 1)) / 2
+            for ch in chips: paste(c, ch, x + ch.width / 2, 1760 + (1 - k) * 80, 1, k); x += ch.width + 14
+        paste(c, text('8349990003 | Modernagrigenetics.in', 36, (255, 255, 255), 0, p=POP), W / 2, 1850, 1, k)
+        # subtitles
+        for t0, t1, tx in subs:
+            if t0 <= t < t1:
+                si = sub_img(tx); paste(c, si, W / 2, 1420, 1 + 0.08 * max(0, 1 - (t - t0) / 0.15)); break
+        if t < 0.1: c.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(255 * (1 - t / 0.1)))))
+        return c
+    mainv = os.path.join(wd, 'cutmain.mp4'); encode_frames(g, int(total * FPS), wav, mainv)
+    # 3) short end card
+    outro(it, os.path.join(wd, 'c.mp4'), os.path.join(wd, 'c.wav'))
+    lst = os.path.join(wd, 'list2.txt'); open(lst, 'w').write(f"file '{mainv}'\nfile '{os.path.join(wd, 'c.mp4')}'\n")
+    final = os.path.join(ROOT, 'out', f'day{day:02d}.mp4'); tmp = final + '.tmp.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, final)
+    open(os.path.join(ROOT, 'out', f'day{day:02d}_caption.txt'), 'w').write(caption(it))
+    return final
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[2] == 'cut': print('done', reel_cut(int(sys.argv[1])))
+    else: classic_main()
