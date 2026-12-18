@@ -1,22 +1,283 @@
 [
-  {"day": 1, "file": "raw/Chandrabhan_ji_Testimonial_CG_Sheriff_And_dhanwan.mp4", "farmer": "चंद्रभान जी", "state": "छत्तीसगढ़", "products": ["शेरिफ", "धनवान"], "products_en": ["Sheriff", "Dhanwan"], "kind": "testimonial", "hook": "सुनिए, किसान खुद क्या बोले!"},
-  {"day": 2, "file": "raw/MP_DHAnwan_N_PLUS_Results.mp4", "farmer": "मध्य प्रदेश के किसान", "state": "मध्य प्रदेश", "products": ["धनवान N प्लस"], "products_en": ["Dhanwan N Plus"], "kind": "results", "hook": "खेत खुद बोल रहा है!"},
-  {"day": 3, "file": "raw/Dhiman_Roy_WB__Results.mp4", "farmer": "धीमान रॉय जी", "state": "पश्चिम बंगाल", "products": [], "products_en": [], "kind": "results", "hook": "बंगाल से असली नतीजे!"},
-  {"day": 4, "file": "raw/Dhanwan_N_Plus_Before_After_MP.jpg", "farmer": "खमरिया के किसान", "state": "मध्य प्रदेश", "products": ["धनवान N प्लस"], "products_en": ["Dhanwan N Plus"], "kind": "before_after", "hook": "15 दिन में फ़र्क़ देखिए!"},
-  {"day": 5, "file": "raw/Akhilesh_Ji_mp_Super_top_and_dhanwan_G_Demo.mp4", "farmer": "अखिलेश जी", "state": "मध्य प्रदेश", "products": ["सुपर टॉप", "धनवान G"], "products_en": ["Super Top", "Dhanwan G"], "kind": "demo", "hook": "खेत में लाइव डेमो!"},
-  {"day": 6, "file": "raw/Akhilesh_Ji_mp_Super_top_and_dhanwan_G_Results.mp4", "farmer": "अखिलेश जी", "state": "मध्य प्रदेश", "products": ["सुपर टॉप", "धनवान G"], "products_en": ["Super Top", "Dhanwan G"], "kind": "results", "hook": "डेमो के बाद के नतीजे!"},
-  {"day": 7, "file": "raw/Dhiraj_Mandal_CG_Dhanwan_N_And_Sheriff.mp4", "farmer": "धीरज मंडल जी", "state": "छत्तीसगढ़", "products": ["धनवान N", "शेरिफ"], "products_en": ["Dhanwan N", "Sheriff"], "kind": "testimonial", "hook": "सुनिए, किसान खुद क्या बोले!"},
-  {"day": 8, "file": "raw/Dhiraj_Mandal_CG_Dhanwan_N_And_Sheriff_Results.mp4", "farmer": "धीरज मंडल जी", "state": "छत्तीसगढ़", "products": ["धनवान N", "शेरिफ"], "products_en": ["Dhanwan N", "Sheriff"], "kind": "results", "hook": "खेत खुद बोल रहा है!"},
-  {"day": 9, "file": "raw/RJ.mp4", "farmer": "राजस्थान के किसान", "state": "राजस्थान", "products": [], "products_en": [], "kind": "results", "hook": "राजस्थान से असली नतीजे!"},
-  {"day": 10, "file": "raw/RJ_Results.jpg", "farmer": "राजस्थान के किसान", "state": "राजस्थान", "products": [], "products_en": [], "kind": "photo", "hook": "गोभी की शानदार फसल!"},
-  {"day": 11, "file": "raw/Mexico_Desolve.mp4", "farmer": "मेक्सिको डेमो", "state": "", "products": ["मेक्सिको"], "products_en": ["Mexico"], "kind": "demo", "hook": "देखिए कैसे घुलता है!"},
-  {"day": 12, "file": "raw/Mexico_Results.mp4", "farmer": "पश्चिम बंगाल के किसान", "state": "पश्चिम बंगाल", "products": ["मेक्सिको"], "products_en": ["Mexico"], "kind": "results", "hook": "खेत खुद बोल रहा है!"},
-  {"day": 13, "file": "raw/Prakash_Patel_Mexico_Results.mp4", "farmer": "प्रकाश पटेल जी", "state": "", "products": ["मेक्सिको"], "products_en": ["Mexico"], "kind": "results", "hook": "सुनिए, किसान खुद क्या बोले!"},
-  {"day": 14, "file": "raw/MANORANJAN_JI_BR_Sheriff_Results.mp4", "farmer": "मनोरंजन जी", "state": "बिहार", "products": ["शेरिफ"], "products_en": ["Sheriff"], "kind": "results", "hook": "बिहार से असली नतीजे!"},
-  {"day": 15, "file": "raw/WB_SHERIFF_DEMO_Results.mp4", "farmer": "पश्चिम बंगाल के किसान", "state": "पश्चिम बंगाल", "products": ["शेरिफ"], "products_en": ["Sheriff"], "kind": "results", "hook": "डेमो के बाद के नतीजे!"},
-  {"day": 16, "file": "raw/Dhiman_Roy_WB_Black_Magic_Results.mp4", "farmer": "धीमान रॉय जी", "state": "पश्चिम बंगाल", "products": ["ब्लैक मैजिक"], "products_en": ["Black Magic"], "kind": "results", "hook": "सुनिए, किसान खुद क्या बोले!"},
-  {"day": 17, "file": "raw/Demo_MP_AKHILESH_JI_DHANWAN_N___AND_STICK_TOP.mp4", "farmer": "अखिलेश जी", "state": "मध्य प्रदेश", "products": ["धनवान N", "स्टिक टॉप"], "products_en": ["Dhanwan N", "Stick Top"], "kind": "demo", "hook": "खेत में लाइव डेमो!"},
-  {"day": 18, "file": "raw/Akhilesh_Ji_MP_Super_top_and_dhawan_G_Demo_In_Began.mp4", "farmer": "अखिलेश जी", "state": "मध्य प्रदेश", "products": ["सुपर टॉप", "धनवान G"], "products_en": ["Super Top", "Dhanwan G"], "kind": "demo", "hook": "खेत में लाइव डेमो!"},
-  {"day": 19, "file": "raw/Akhilesh_Ji_MP_Super_top_and_dhawan_G_Results_In_Began.mp4", "farmer": "अखिलेश जी", "state": "मध्य प्रदेश", "products": ["सुपर टॉप", "धनवान G"], "products_en": ["Super Top", "Dhanwan G"], "kind": "results", "hook": "डेमो के बाद के नतीजे!"},
-  {"day": 20, "file": "raw/RJ_Gobi.jpg", "farmer": "राजस्थान के किसान", "state": "राजस्थान", "products": [], "products_en": [], "kind": "photo", "hook": "ऐसी होती है चमकदार गोभी!"}
+ {
+  "day": 1,
+  "file": "raw/Chandrabhan_ji_Testimonial_CG_Sheriff_And_dhanwan.mp4",
+  "farmer": "बिहारी पटेल जी",
+  "state": "रायपुर, छत्तीसगढ़",
+  "products": [
+   "शेरिफ",
+   "धनवान N प्लस"
+  ],
+  "products_en": [
+   "Sheriff",
+   "DhanwanNPlus"
+  ],
+  "kind": "testimonial",
+  "hook": "10 दिन में कीड़ा साफ, पत्तों में चमक!",
+  "crop": "गोभी"
+ },
+ {
+  "day": 2,
+  "file": "raw/MP_DHAnwan_N_PLUS_Results.mp4",
+  "farmer": "मध्य प्रदेश के किसान",
+  "state": "मध्य प्रदेश",
+  "products": [
+   "धनवान N प्लस"
+  ],
+  "products_en": [
+   "Dhanwan N Plus"
+  ],
+  "kind": "results",
+  "hook": "खेत खुद बोल रहा है!"
+ },
+ {
+  "day": 3,
+  "file": "raw/Dhiman_Roy_WB__Results.mp4",
+  "farmer": "धीमान रॉय जी",
+  "state": "पश्चिम बंगाल",
+  "products": [],
+  "products_en": [],
+  "kind": "results",
+  "hook": "बंगाल से असली नतीजे!"
+ },
+ {
+  "day": 4,
+  "file": "raw/Dhanwan_N_Plus_Before_After_MP.jpg",
+  "farmer": "खमरिया के किसान",
+  "state": "मध्य प्रदेश",
+  "products": [
+   "धनवान N प्लस"
+  ],
+  "products_en": [
+   "Dhanwan N Plus"
+  ],
+  "kind": "before_after",
+  "hook": "15 दिन में फ़र्क़ देखिए!"
+ },
+ {
+  "day": 5,
+  "file": "raw/Akhilesh_Ji_mp_Super_top_and_dhanwan_G_Demo.mp4",
+  "farmer": "अखिलेश जी",
+  "state": "मध्य प्रदेश",
+  "products": [
+   "सुपर टॉप",
+   "धनवान G"
+  ],
+  "products_en": [
+   "Super Top",
+   "Dhanwan G"
+  ],
+  "kind": "demo",
+  "hook": "खेत में लाइव डेमो!"
+ },
+ {
+  "day": 6,
+  "file": "raw/Akhilesh_Ji_mp_Super_top_and_dhanwan_G_Results.mp4",
+  "farmer": "अखिलेश जी",
+  "state": "मध्य प्रदेश",
+  "products": [
+   "सुपर टॉप",
+   "धनवान G"
+  ],
+  "products_en": [
+   "Super Top",
+   "Dhanwan G"
+  ],
+  "kind": "results",
+  "hook": "डेमो के बाद के नतीजे!"
+ },
+ {
+  "day": 7,
+  "file": "raw/Dhiraj_Mandal_CG_Dhanwan_N_And_Sheriff.mp4",
+  "farmer": "धीरज मंडल जी",
+  "state": "छत्तीसगढ़",
+  "products": [
+   "धनवान N",
+   "शेरिफ"
+  ],
+  "products_en": [
+   "Dhanwan N",
+   "Sheriff"
+  ],
+  "kind": "testimonial",
+  "hook": "सुनिए, किसान खुद क्या बोले!"
+ },
+ {
+  "day": 8,
+  "file": "raw/Dhiraj_Mandal_CG_Dhanwan_N_And_Sheriff_Results.mp4",
+  "farmer": "धीरज मंडल जी",
+  "state": "छत्तीसगढ़",
+  "products": [
+   "धनवान N",
+   "शेरिफ"
+  ],
+  "products_en": [
+   "Dhanwan N",
+   "Sheriff"
+  ],
+  "kind": "results",
+  "hook": "खेत खुद बोल रहा है!"
+ },
+ {
+  "day": 9,
+  "file": "raw/RJ.mp4",
+  "farmer": "राजस्थान के किसान",
+  "state": "राजस्थान",
+  "products": [],
+  "products_en": [],
+  "kind": "results",
+  "hook": "राजस्थान से असली नतीजे!"
+ },
+ {
+  "day": 10,
+  "file": "raw/RJ_Results.jpg",
+  "farmer": "राजस्थान के किसान",
+  "state": "राजस्थान",
+  "products": [],
+  "products_en": [],
+  "kind": "photo",
+  "hook": "गोभी की शानदार फसल!"
+ },
+ {
+  "day": 11,
+  "file": "raw/Mexico_Desolve.mp4",
+  "farmer": "मेक्सिको डेमो",
+  "state": "",
+  "products": [
+   "मेक्सिको"
+  ],
+  "products_en": [
+   "Mexico"
+  ],
+  "kind": "demo",
+  "hook": "देखिए कैसे घुलता है!"
+ },
+ {
+  "day": 12,
+  "file": "raw/Mexico_Results.mp4",
+  "farmer": "पश्चिम बंगाल के किसान",
+  "state": "पश्चिम बंगाल",
+  "products": [
+   "मेक्सिको"
+  ],
+  "products_en": [
+   "Mexico"
+  ],
+  "kind": "results",
+  "hook": "खेत खुद बोल रहा है!"
+ },
+ {
+  "day": 13,
+  "file": "raw/Prakash_Patel_Mexico_Results.mp4",
+  "farmer": "प्रकाश पटेल जी",
+  "state": "",
+  "products": [
+   "मेक्सिको"
+  ],
+  "products_en": [
+   "Mexico"
+  ],
+  "kind": "results",
+  "hook": "सुनिए, किसान खुद क्या बोले!"
+ },
+ {
+  "day": 14,
+  "file": "raw/MANORANJAN_JI_BR_Sheriff_Results.mp4",
+  "farmer": "मनोरंजन जी",
+  "state": "बिहार",
+  "products": [
+   "शेरिफ"
+  ],
+  "products_en": [
+   "Sheriff"
+  ],
+  "kind": "results",
+  "hook": "बिहार से असली नतीजे!"
+ },
+ {
+  "day": 15,
+  "file": "raw/WB_SHERIFF_DEMO_Results.mp4",
+  "farmer": "पश्चिम बंगाल के किसान",
+  "state": "पश्चिम बंगाल",
+  "products": [
+   "शेरिफ"
+  ],
+  "products_en": [
+   "Sheriff"
+  ],
+  "kind": "results",
+  "hook": "डेमो के बाद के नतीजे!"
+ },
+ {
+  "day": 16,
+  "file": "raw/Dhiman_Roy_WB_Black_Magic_Results.mp4",
+  "farmer": "धीमान रॉय जी",
+  "state": "पश्चिम बंगाल",
+  "products": [
+   "ब्लैक मैजिक"
+  ],
+  "products_en": [
+   "Black Magic"
+  ],
+  "kind": "results",
+  "hook": "सुनिए, किसान खुद क्या बोले!"
+ },
+ {
+  "day": 17,
+  "file": "raw/Demo_MP_AKHILESH_JI_DHANWAN_N___AND_STICK_TOP.mp4",
+  "farmer": "अखिलेश जी",
+  "state": "मध्य प्रदेश",
+  "products": [
+   "धनवान N",
+   "स्टिक टॉप"
+  ],
+  "products_en": [
+   "Dhanwan N",
+   "Stick Top"
+  ],
+  "kind": "demo",
+  "hook": "खेत में लाइव डेमो!"
+ },
+ {
+  "day": 18,
+  "file": "raw/Akhilesh_Ji_MP_Super_top_and_dhawan_G_Demo_In_Began.mp4",
+  "farmer": "अखिलेश जी",
+  "state": "मध्य प्रदेश",
+  "products": [
+   "सुपर टॉप",
+   "धनवान G"
+  ],
+  "products_en": [
+   "Super Top",
+   "Dhanwan G"
+  ],
+  "kind": "demo",
+  "hook": "खेत में लाइव डेमो!"
+ },
+ {
+  "day": 19,
+  "file": "raw/Akhilesh_Ji_MP_Super_top_and_dhawan_G_Results_In_Began.mp4",
+  "farmer": "अखिलेश जी",
+  "state": "मध्य प्रदेश",
+  "products": [
+   "सुपर टॉप",
+   "धनवान G"
+  ],
+  "products_en": [
+   "Super Top",
+   "Dhanwan G"
+  ],
+  "kind": "results",
+  "hook": "डेमो के बाद के नतीजे!"
+ },
+ {
+  "day": 20,
+  "file": "raw/RJ_Gobi.jpg",
+  "farmer": "राजस्थान के किसान",
+  "state": "राजस्थान",
+  "products": [],
+  "products_en": [],
+  "kind": "photo",
+  "hook": "ऐसी होती है चमकदार गोभी!"
+ }
 ]
