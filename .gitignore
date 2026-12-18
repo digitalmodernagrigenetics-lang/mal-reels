@@ -1,0 +1,3 @@
+out/work*/
+*.tmp.mp4
+__pycache__/
