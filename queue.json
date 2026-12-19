@@ -280,5 +280,21 @@
   "products_en": [],
   "kind": "photo",
   "hook": "ऐसी होती है चमकदार गोभी!"
+ },
+ {
+  "day": 101,
+  "file": "raw/Dhanwan_Baingan_Testimonial.mp4",
+  "farmer": "रिंकू वर्मा जी",
+  "state": "लखीमपुर खीरी, उत्तर प्रदेश",
+  "products": [
+   "धनवान N प्लस"
+  ],
+  "products_en": [
+   "DhanwanNPlus"
+  ],
+  "kind": "testimonial",
+  "hook": "जोतने वाला खेत, अब ढेरों फल!",
+  "crop": "बैंगन",
+  "note": "extra reel made on client request 2026-12-19"
  }
 ]

@@ -247,10 +247,65 @@ def sub_img(txt):
     for i in ims: c.alpha_composite(i, ((w - i.width) // 2, y)); y += i.height - 18
     _sub_cache[txt] = c; return c
 
+
+# ---- word-by-word (karaoke) subtitles: cut["words"] = [[t0, t1, "word"], ...] in OUTPUT time ----
+def kara_groups(words, maxw=4, gap=0.45):
+    gs, cur = [], []
+    for w_ in words:
+        if cur and (len(cur) >= maxw or w_[0] - cur[-1][1] > gap or cur[-1][2][-1:] in '।?!'): gs.append(cur); cur = []
+        cur.append(w_)
+    if cur: gs.append(cur)
+    out = []
+    for i, g_ in enumerate(gs):
+        t0 = g_[0][0]; t1 = gs[i + 1][0][0] if i + 1 < len(gs) and gs[i + 1][0][0] - g_[-1][1] < 0.8 else g_[-1][1] + 0.3
+        out.append((t0, t1, [[a, b, x.rstrip('।,?.!')] for a, b, x in g_]))
+    return out
+_kc = {}
+def kara_img(gi, words, act):
+    key = (gi, act)
+    if key in _kc: return _kc[key]
+    f = font(76); sp = 22; ims = []
+    for j, (_, _, wd) in enumerate(words):
+        if j == act:
+            t = text(wd, 76, (15, 15, 15), 0, shadow=False); b = pill(t.width + 10, t.height - 6, YEL + (255,), r=22)
+            b.alpha_composite(t, (5, -3)); ims.append(b)
+        else: ims.append(text(wd, 76, (255, 255, 255), 7, (0, 0, 0), shadow=False))
+    lines, cur, cw = [], [], 0
+    for im in ims:
+        if cur and cw + im.width > 1000: lines.append(cur); cur, cw = [], 0
+        cur.append(im); cw += im.width + sp
+    lines.append(cur)
+    lh = max(i.height for i in ims); Hh = lh * len(lines); c = Image.new('RGBA', (W, Hh + 20), (0, 0, 0, 0)); y = 10
+    for ln in lines:
+        tw = sum(i.width for i in ln) + sp * (len(ln) - 1); x = (W - tw) // 2
+        for i in ln: c.alpha_composite(i, (x, y + (lh - i.height) // 2)); x += i.width + sp
+        y += lh
+    _kc[key] = c; return c
+
+def promo_card(it, outp, wav):
+    dur = 3.4; fr = first_frame(it); bg = Image.fromarray(cover_bg(fr, dark=0.45)).convert('RGBA')
+    pk = Image.open(A('dhanwan_pack.jpg')).convert('RGBA'); pb = pill(pk.width + 24, pk.height + 24, (255, 255, 255, 255), r=30); pb.alpha_composite(pk, (12, 12))
+    t1 = box('इस्तेमाल करें', 58, (255, 255, 255), RED + (245,), outline=YEL + (255,))
+    t2 = text('मॉडर्न धनवान N प्लस', 96, YEL, 7, (0, 60, 0))
+    pts = [box('✓ ' .replace('✓ ', '') + x, 52, (20, 20, 20), YEL + (255,), padx=30, pady=12, r=20) for x in ('माइकोराइजा टेक्नोलॉजी', 'मल्टी क्रॉप न्यूट्रिएंट', 'प्लांट ग्रोथ प्रमोटर')]
+    def g(t):
+        c = bg.copy()
+        slam(c, t1, W / 2, 170, 0.0, t, rot=-2)
+        paste(c, pb, W / 2, 720, ease_back((t - 0.15) / 0.5) * (1 + 0.02 * math.sin(t * 5)), clamp((t - 0.15) / 0.2), rot=-3)
+        slam(c, t2, W / 2, 1180, 0.6, t, big=2.6)
+        for i, pt in enumerate(pts):
+            k = ease_out((t - 1.0 - i * 0.3) / 0.35); paste(c, pt, W / 2 + (1 - k) * 700, 1360 + i * 125, 1, k)
+        if t < 0.1: c.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(255 * (1 - t / 0.1)))))
+        return c
+    sfx_wav(wav, dur, [0.0, 0.15, 0.6, 1.0, 1.3, 1.6]); encode_frames(g, int(dur * FPS), wav, outp)
+
 def reel_cut(day):
     q = json.load(open(os.path.join(ROOT, 'queue.json'))); it = next(x for x in q if x['day'] == day)
     cut = json.load(open(os.path.join(ROOT, 'cuts.json')))[str(day)]
     segs, subs = cut['segments'], cut.get('subs', [])
+    kgs = kara_groups(cut['words']) if cut.get('words') else None
+    packs = cut.get('pack', []); PACK = Image.open(A('dhanwan_pack.jpg')).convert('RGBA') if packs else None
+    if PACK: PACK = (lambda pb: (pb.alpha_composite(PACK, (10, 10)), pb)[1])(pill(PACK.width + 20, PACK.height + 20, (255, 255, 255, 255), r=26))
     src = os.path.join(ROOT, it['file']); wd = os.path.join(ROOT, 'out', f'work{day:02d}'); os.makedirs(wd, exist_ok=True)
     # 1) cut audio
     fa = ''.join(f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={e - s - 0.06:.3f}:d=0.06[a{i}];" for i, (s, e) in enumerate(segs))
@@ -308,8 +363,17 @@ def reel_cut(day):
             x = W / 2 - (sum(ch.width for ch in chips) + 14 * (len(chips) - 1)) / 2
             for ch in chips: paste(c, ch, x + ch.width / 2, 1760 + (1 - k) * 80, 1, k); x += ch.width + 14
         paste(c, text('8349990003 | Modernagrigenetics.in', 36, (255, 255, 255), 0, p=POP), W / 2, 1850, 1, k)
+        for p0 in packs:
+            if p0 <= t < p0 + 3.0:
+                k2 = ease_back((t - p0) / 0.45); out_k = clamp((p0 + 3.0 - t) / 0.3)
+                paste(c, PACK, W - 230 + (1 - k2) * 500 + (1 - out_k) * 500, 820, 0.78, 1, rot=-6 + 2 * math.sin((t - p0) * 4))
+        if kgs is not None:
+            for gi, (t0, t1, ws_) in enumerate(kgs):
+                if t0 <= t < t1:
+                    act = max([j for j, w_ in enumerate(ws_) if w_[0] <= t] or [0])
+                    paste(c, kara_img(gi, ws_, act), W / 2, 1420, 1 + 0.06 * max(0, 1 - (t - t0) / 0.12)); break
         # subtitles
-        for t0, t1, tx in subs:
+        for t0, t1, tx in (subs if kgs is None else []):
             if t0 <= t < t1:
                 si = sub_img(tx); paste(c, si, W / 2, 1420, 1 + 0.08 * max(0, 1 - (t - t0) / 0.15)); break
         if t < 0.1: c.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(255 * (1 - t / 0.1)))))
@@ -317,7 +381,10 @@ def reel_cut(day):
     mainv = os.path.join(wd, 'cutmain.mp4'); encode_frames(g, int(total * FPS), wav, mainv)
     # 3) short end card
     outro(it, os.path.join(wd, 'c.mp4'), os.path.join(wd, 'c.wav'))
-    lst = os.path.join(wd, 'list2.txt'); open(lst, 'w').write(f"file '{mainv}'\nfile '{os.path.join(wd, 'c.mp4')}'\n")
+    parts = [mainv]
+    if cut.get('promo'): promo_card(it, os.path.join(wd, 'p.mp4'), os.path.join(wd, 'p.wav')); parts.append(os.path.join(wd, 'p.mp4'))
+    parts.append(os.path.join(wd, 'c.mp4'))
+    lst = os.path.join(wd, 'list2.txt'); open(lst, 'w').write(''.join(f"file '{x}'\n" for x in parts))
     final = os.path.join(ROOT, 'out', f'day{day:02d}.mp4'); tmp = final + '.tmp.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', tmp], check=True)
     os.replace(tmp, final)
