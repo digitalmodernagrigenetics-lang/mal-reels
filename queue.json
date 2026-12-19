@@ -19,16 +19,17 @@
  {
   "day": 2,
   "file": "raw/MP_DHAnwan_N_PLUS_Results.mp4",
-  "farmer": "मध्य प्रदेश के किसान",
+  "farmer": "ग्राम पांगरा के किसान",
   "state": "मध्य प्रदेश",
   "products": [
    "धनवान N प्लस"
   ],
   "products_en": [
-   "Dhanwan N Plus"
+   "DhanwanNPlus"
   ],
-  "kind": "results",
-  "hook": "खेत खुद बोल रहा है!"
+  "kind": "testimonial",
+  "hook": "मक्के की ग्रोथ एक नंबर!",
+  "crop": "मक्का"
  },
  {
   "day": 3,
